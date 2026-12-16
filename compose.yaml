@@ -1,0 +1,49 @@
+services:
+  trino:
+    image: trinodb/trino:484
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./catalog/pg.properties:/etc/trino/catalog/pg.properties:ro
+      - ./catalog/mysql.properties:/etc/trino/catalog/mysql.properties:ro
+      - ./sql:/sql:ro
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: shop_demo
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./init/postgres.sql:/docker-entrypoint-initdb.d/01-orders.sql:ro
+      - ./data/orders.csv:/seed/orders.csv:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U shop -d shop"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: planning
+      MYSQL_USER: planner
+      MYSQL_PASSWORD: planning_demo
+      MYSQL_ROOT_PASSWORD: root_demo
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init/mysql.sql:/docker-entrypoint-initdb.d/01-monthly-plan.sql:ro
+      - ./data/monthly_order_plan.sql:/docker-entrypoint-initdb.d/02-monthly-plan-data.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$${MYSQL_PASSWORD}\" mysql --protocol=tcp -h 127.0.0.1 -u planner planning -e 'SELECT 1 FROM monthly_order_plan LIMIT 1'"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+volumes:
+  pg_data:
+  mysql_data:

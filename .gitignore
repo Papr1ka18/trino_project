@@ -1,0 +1,11 @@
+# Локальные материалы для защиты
+/presentation/
+*.pptx
+*.ppt
+*.pptm
+
+# Локальные настройки и кэш
+.env
+.env.local
+__pycache__/
+*.py[cod]
