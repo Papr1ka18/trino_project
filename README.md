@@ -6,15 +6,13 @@
 
 ## Быстрый старт
 
-Требуется Docker с Compose v2. В Docker Desktop используйте режим Linux-контейнеров. Все команды выполняются из папки с [compose.yaml](compose.yaml).
+Все команды выполняются из папки с [compose.yaml](compose.yaml).
 
 ```sh
 docker compose up -d --wait --wait-timeout 180
 docker compose ps
 docker compose exec -T trino trino --output-format ALIGNED --file /sql/plan_vs_actual.sql
 ```
-
-При первом запуске Docker скачает образы, а PostgreSQL и MySQL загрузят исходные данные из `data/`. Отдельно устанавливать Trino CLI не нужно: он уже есть в контейнере. Учётные данные в конфигурации предназначены для локального учебного стенда; порты сервисов не проброшены на хост.
 
 Чтобы посмотреть каталоги и выполнить запросы вручную, запустите `docker compose exec trino trino` и введите в консоли Trino:
 
