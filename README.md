@@ -26,7 +26,7 @@ SELECT * FROM mysql.planning.monthly_order_plan ORDER BY month_start;
 
 ## Данные и структура проекта
 
-- [`data/orders.csv`](data/orders.csv) — 99 441 заказ из набора [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)). Файл подготовлен для импорта в PostgreSQL: несмотря на расширение `.csv`, поля разделены табуляцией.
+- [`data/orders.csv`](data/orders.csv) — 99 441 заказ из набора [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)).
 - [`data/monthly_order_plan.sql`](data/monthly_order_plan.sql) — три вымышленных месячных плана для MySQL.
 - [`catalog/`](catalog/) — настройки подключений Trino: `pg` для PostgreSQL и `mysql` для MySQL.
 - [`init/`](init/) — создание таблиц и загрузка заказов при первом запуске.
